@@ -11,7 +11,7 @@
     padding: $base-padding * 3.9 $base-padding * 0 $base-padding * 3.7;
     background: $color-white;
     border-radius: 20px;
-    box-shadow: 0px 0px 80px rgba(150, 0, 0, 0.06);
+    box-shadow: 0px 0px 80px rgba(0, 99, 104, 0.08);
     z-index: 10;
     border: 1px solid $color-white;
 
@@ -186,7 +186,7 @@
           letter-spacing: -0.4px;
           font-family: $font-secondary;
 
-          i {
+          i, .icon {
             margin-right: $base-margin * 1.1;
             color: $color-primary;
 
@@ -254,7 +254,7 @@
     .section-header {
       padding: 0 0 $base-padding * 1;
 
-      h2 {
+      h1, h2 {
         font-size: $base-font-size * 4;
         line-height: 80px;
         margin-bottom: $base-margin * 1.5;
@@ -299,7 +299,7 @@
       border-radius: 34px;
       margin-top: -26rem;
       margin-bottom: $base-margin * 6.3;
-      box-shadow: 0px 0px 80px rgba(150, 0, 0, 0.06);
+      box-shadow: 0px 0px 80px rgba(0, 99, 104, 0.08);
 
       @include media-breakpoint-down-md {
         padding: 60px 30px 40px;
@@ -346,7 +346,7 @@
           font-family: $font-primary;
           font-weight: 600;
           margin: 0 10px;
-          border: 1px solid rgba(229, 59, 42, 0.3);
+          border: 1px solid rgba(0, 115, 115, 0.3);
         }
 
         .active {
@@ -446,7 +446,7 @@
 
     &-gig {
       padding: $base-padding * 3.8 $base-padding * 4.5;
-      box-shadow: 0px 0px 80px rgba(150, 0, 0, 0.06);
+      box-shadow: 0px 0px 80px rgba(0, 99, 104, 0.08);
       border-radius: 20px;
 
       @include media-breakpoint-down-lg {
@@ -515,7 +515,7 @@
             }
 
             td {
-              i {
+              i, .icon {
                 color: $color-primary;
                 display: block;
                 padding: 50px 0 20px;
@@ -552,5 +552,21 @@
 
   @include media-breakpoint-down-md {
     margin-top: -$base-margin * 25;
+  }
+}
+.pricing .pricing-item {
+  .pricing-period {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-left: 4px;
+    color: $color-text-light;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+  }
+
+  .icon.deactive {
+    color: $color-deactive;
   }
 }

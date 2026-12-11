@@ -9,14 +9,15 @@ spec:
 
 # Defines the structure of this component, as well as the default values
 blueprint:
-  title: Email campaigns Features
-  description: We believe that a good email marketing strategy is the key to growth. So we’re helping you grow your business with tools and resources that make email marketing easy.
+  title: Título de la página (H1)
+  description: Descripción corta de la página.
   button:
-    link: /sign-up
-    text: Try This Free
-  image: /images/feature/feature-hero.png
-  image_alt: Graphs
-
+    link: https://dash.appnodo.com
+    text: Empezar ahora
+  image: /images/screens/app-bandeja.webp
+  image_alt: Bandeja de WhaCloud
+  image_width: 1282
+  image_height: 875
 # Overrides any fields in the blueprint when viewing this component in the component browser
 preview:
 

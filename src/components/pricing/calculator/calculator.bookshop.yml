@@ -1,0 +1,46 @@
+# Metadata about this component, to be used in the CMS
+spec:
+  structures:
+    - content_blocks
+  label: Calculadora de precio
+  description: Precio por número de WhatsApp con un tope; pasado el tope muestra el contacto
+  icon: "calculate"
+  tags: []
+
+# Defines the structure of this component, as well as the default values
+blueprint:
+  title: Calcula tu precio
+  description: Pagas por cada número de WhatsApp que conectes.
+  question: ¿Cuántos números de WhatsApp vas a conectar?
+  price_per_number: 5
+  currency_symbol: $
+  currency_code: USD
+  period: /mes
+  unit_label: número
+  unit_label_plural: números
+  min: 1
+  max: 10
+  default: 1
+  features:
+    - item: Característica incluida
+  note:
+  button:
+    text: Empezar
+    link: https://dash.appnodo.com
+  contact:
+    title: Habla con el equipo de AppNodo
+    description: Te preparamos una propuesta para tu volumen.
+    button:
+      text: Escribir por WhatsApp
+      link: /contact/
+
+# Overrides any fields in the blueprint when viewing this component in the component browser
+preview:
+
+_inputs:
+  price_per_number:
+    type: number
+    comment: Precio por número, en la moneda de currency_code. Lo usa también el marcado SEO.
+  max:
+    type: number
+    comment: Tope de la calculadora. Pasado este número se muestra el bloque de contacto.

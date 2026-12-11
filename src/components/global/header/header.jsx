@@ -8,12 +8,12 @@ export default function GlobalHeader(block) {
         <div className="row">
           <div className="col-lg-8 mx-auto">
             <div
-              className={`section-header @@disply ${
+              className={`section-header ${
                 block.remove_top_padding ? "no-top-pad" : ""
               }`}
             >
               <h2>
-                {block.title}
+                {block.title}{" "}
                 <span>{block.title_suffix}</span>
               </h2>
               <div

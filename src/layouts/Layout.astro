@@ -2,17 +2,18 @@
 import "../styles/theme.scss";
 import Footer from "@components/layouts/footer";
 import Navigation from "@components/layouts/navigation";
-import { SEO } from "astro-seo";
+import Icon from "@components/icon";
 import site from "@data/site.json";
+import { getEntryBySlug } from "astro:content";
 
 export interface SEOProps {
+  page_title?: string | null;
   page_description: string | null;
   featured_image: string | null;
   featured_image_alt: string | null;
   canonical_url: string | null;
   no_index: boolean | null;
   open_graph_type: string | null;
-  author_twitter_handle: string | null;
 }
 
 export interface Props {
@@ -20,15 +21,124 @@ export interface Props {
   seo?: SEOProps;
 }
 
-const { seo } = Astro.props;
-const baseUrl = Astro.site;
-const title = Astro.props.title
-  ? `${Astro.props.title} | ${site.site_title}`
-  : site.site_title;
+const { seo, title: pageTitle } = Astro.props;
+const siteUrl = Astro.site ?? new URL("https://whacloud.com/");
+
+// URLs con barra final, igual que las genera el build (format: directory).
+const pathname = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const isHome = pathname === "/";
+const canonical = new URL(seo?.canonical_url || pathname, siteUrl).toString();
+
+const title =
+  seo?.page_title ||
+  (pageTitle ? `${pageTitle} | ${site.site_title}` : site.site_title);
 const description = seo?.page_description || site.description;
-const image = seo?.featured_image || site.image;
-const image_alt = seo?.featured_image_alt || site.image_alt;
-const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
+const image = new URL(seo?.featured_image || site.image, siteUrl).toString();
+const imageAlt = seo?.featured_image_alt || site.image_alt;
+const usesDefaultImage = !seo?.featured_image;
+const noIndex = Boolean(seo?.no_index);
+
+const publisher = site.publisher;
+const websiteId = new URL("/#website", siteUrl).toString();
+const appId = new URL("/#app", siteUrl).toString();
+
+// Oferta para SoftwareApplication, leída de la calculadora de precios para no
+// duplicar cifras: si cambia el precio en pricing.md, cambia el marcado.
+const pricingPage = await getEntryBySlug("pages", "pricing");
+const calc: any = (pricingPage?.data.content_blocks ?? []).find(
+  (b: any) => b._bookshop_name === "pricing/calculator"
+);
+const unitPrice = Number(calc?.price_per_number);
+const offers = unitPrice > 0
+  ? [{
+      "@type": "Offer",
+      name: `Por ${calc.unit_label || "número"} de WhatsApp`,
+      price: unitPrice.toFixed(2),
+      priceCurrency: calc.currency_code || "USD",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: unitPrice.toFixed(2),
+        priceCurrency: calc.currency_code || "USD",
+        unitText: `${calc.unit_label || "número"} de WhatsApp al mes`,
+      },
+      url: new URL("/pricing/", siteUrl).toString(),
+      availability: "https://schema.org/InStock",
+    }]
+  : [];
+
+// La ficha de la aplicación solo va donde se describe el producto.
+const showApp = isHome || pathname === "/pricing/" || pathname === "/features/";
+
+const graph: Record<string, any>[] = [
+  {
+    "@type": "Organization",
+    "@id": publisher.id,
+    name: publisher.name,
+    url: publisher.url,
+    logo: publisher.logo,
+    email: publisher.email,
+    telephone: publisher.telephone,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: publisher.address_locality,
+      addressCountry: publisher.address_country,
+    },
+  },
+  {
+    "@type": "WebSite",
+    "@id": websiteId,
+    name: site.site_title,
+    url: siteUrl.toString(),
+    inLanguage: "es",
+    publisher: { "@id": publisher.id },
+  },
+  {
+    "@type": "WebPage",
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: "es",
+    isPartOf: { "@id": websiteId },
+    ...(showApp ? { about: { "@id": appId } } : {}),
+    ...(!isHome && !noIndex
+      ? {
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Inicio",
+                item: siteUrl.toString(),
+              },
+              { "@type": "ListItem", position: 2, name: pageTitle, item: canonical },
+            ],
+          },
+        }
+      : {}),
+  },
+];
+if (showApp) graph.push(
+  {
+    "@type": "SoftwareApplication",
+    "@id": appId,
+    name: site.site_title,
+    description: site.description,
+    url: siteUrl.toString(),
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: "WhatsApp Business API",
+    operatingSystem: "Web",
+    inLanguage: "es",
+    image: new URL(site.image, siteUrl).toString(),
+    publisher: { "@id": publisher.id },
+    ...(offers.length ? { offers } : {}),
+  });
+// Botón flotante de WhatsApp: el número de AppNodo de data/site.json.
+const waChat = `${publisher.whatsapp}?text=${encodeURIComponent("Hola, escribo desde whacloud.com. Quiero información sobre WhaCloud.")}`;
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
 ---
 
 <!DOCTYPE html>
@@ -36,54 +146,145 @@ const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="/vendor/bootstrap/bootstrap.min.css" rel="stylesheet" />
-    <link href="/vendor/phosphor-icons/css/phosphor.css" rel="stylesheet" />
-    <link href="/vendor/magnific-popup/magnific-popup.css" rel="stylesheet" />
-    <link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon" />
-    <link rel="icon" href="/images/favicon.png" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" href="/touch-icon.png" sizes="192x192" />
-    <link rel="icon" type="image/png" href="/images/favicon.png" />
-    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {
+      noIndex ? (
+        <meta name="robots" content="noindex, follow" />
+      ) : (
+        <link rel="canonical" href={canonical} />
+      )
+    }
+    <meta name="theme-color" content={site.theme_color} />
 
-    <SEO
-      noindex={seo?.no_index || false}
-      title={title}
-      description={description}
-      canonical={canonicalURL.toString()}
-      openGraph={{
-        basic: {
-          title: Astro.props.title,
-          url: baseUrl?.toString(),
-          type: `${seo?.open_graph_type || "website"}`,
-          image: image,
-        },
-        optional: {
-          description: description,
-        },
-        image: {
-          url: image,
-          alt: image_alt,
-        },
-      }}
-      twitter={{
-        creator: `${seo?.author_twitter_handle || site.twitter_site}`,
-        site: `${site.twitter_site}`,
-        card: "summary_large_image",
-      }}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="/fonts/sora-v10-latin-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
+    <link
+      rel="preload"
+      href="/fonts/sora-v10-latin-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link href="/vendor/bootstrap/bootstrap.min.css" rel="stylesheet" />
+
+    <meta property="og:site_name" content={site.site_title} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:type" content={seo?.open_graph_type || "website"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {
+      usesDefaultImage && (
+        <>
+          <meta property="og:image:width" content={String(site.image_width)} />
+          <meta property="og:image:height" content={String(site.image_height)} />
+        </>
+      )
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+    <meta name="generator" content={Astro.generator} />
   </head>
   <body>
-    <Navigation client:load pageUrl={canonicalURL} />
+    <Navigation pageUrl={pathname} />
     <slot />
     <Footer />
+    <a
+      class="wa-float"
+      href={waChat}
+      target="_blank"
+      rel="noopener"
+      aria-label="Escríbenos por WhatsApp"
+    >
+      <Icon icon="WhatsApp" size={30} />
+      <span class="wa-float-label">Escríbenos</span>
+    </a>
 
-    <script src="/vendor/jQuery/jquery.min.js" is:inline></script>
-    <script src="/vendor/bootstrap/bootstrap.bundle.min.js" is:inline></script>
-    <script src="/vendor/counter-up/countup.js" is:inline></script>
-    <script src="/vendor/magnific-popup/magnific-popup.min.js" is:inline
+    <script src="/vendor/bootstrap/bootstrap.bundle.min.js" is:inline defer
     ></script>
-    <script src="/js/script.js" async></script>
+    <script is:inline>
+      (function () {
+        var nav = document.getElementById("mainnavigationBar");
+        if (!nav) return;
+        var onScroll = function () {
+          nav.classList.toggle("sticky-nav", window.scrollY >= 70);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        var toggler = nav.querySelector(".navbar-toggler");
+        if (toggler) {
+          toggler.addEventListener("click", function () {
+            nav.classList.toggle("bg-nav");
+          });
+        }
+      })();
+      // Calculadora de precios (src/components/pricing/calculator).
+      document.querySelectorAll("[data-calc]").forEach(function (calc) {
+        var d = calc.dataset;
+        var price = Number(d.price), min = Number(d.min), max = Number(d.max);
+        var range = calc.querySelector("input[type=range]");
+        var q = function (s) { return calc.querySelector(s); };
+        var money = function (v) {
+          return v.toLocaleString("es", { maximumFractionDigits: 2, minimumFractionDigits: v % 1 ? 2 : 0 });
+        };
+        var render = function (n) {
+          n = Math.min(Math.max(n, min), max + 1);
+          var over = n > max;
+          var unit = n === 1 ? d.singular : d.plural;
+          range.value = n;
+          range.style.setProperty("--fill", ((n - min) / (max + 1 - min)) * 100 + "%");
+          range.setAttribute("aria-valuetext", over ? "Más de " + max + " " + d.plural : n + " " + unit);
+          q("[data-calc-count]").textContent = over ? max + "+" : n;
+          q("[data-calc-unit]").textContent = over ? d.plural : unit;
+          q("[data-calc-total]").textContent = money(n * price);
+          q("[data-calc-breakdown]").textContent = n + " × " + q("[data-calc-breakdown]").textContent.split("×")[1].trim();
+          q("[data-calc-normal]").hidden = over;
+          q("[data-calc-over]").hidden = !over;
+          q('[data-calc-step="-1"]').disabled = n <= min;
+          q('[data-calc-step="1"]').disabled = over;
+        };
+        range.addEventListener("input", function () { render(Number(range.value)); });
+        calc.querySelectorAll("[data-calc-step]").forEach(function (b) {
+          b.addEventListener("click", function () { render(Number(range.value) + Number(b.dataset.calcStep)); });
+        });
+        render(Number(range.value));
+      });
+      // Formularios de contacto: abren WhatsApp con el mensaje ya escrito.
+      document.querySelectorAll("form[data-whatsapp]").forEach(function (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          var lines = [];
+          form.querySelectorAll("input, textarea").forEach(function (el) {
+            var v = el.value.trim();
+            if (!v) return;
+            lines.push(el.tagName === "TEXTAREA" ? v : (el.dataset.label || el.name) + ": " + v);
+          });
+          var url =
+            "https://wa.me/" +
+            form.dataset.whatsapp +
+            "?text=" +
+            encodeURIComponent("Hola, escribo desde whacloud.com.\n" + lines.join("\n"));
+          window.open(url, "_blank", "noopener");
+        });
+      });
+    </script>
   </body>
 </html>
