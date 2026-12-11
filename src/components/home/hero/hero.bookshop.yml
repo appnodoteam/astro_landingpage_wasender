@@ -12,10 +12,10 @@ blueprint:
   eyebrow: WhatsApp Cloud API oficial
   title: API de WhatsApp para integrar con tu sistema
   description: Envía y recibe mensajes de WhatsApp desde tu sistema con un REST simple.
-  image: /images/screens/bandeja-multiagente.webp
+  image: /images/screens/app-bandeja.webp
   image_alt: Bandeja multiagente de WhaCloud
-  image_width: 960
-  image_height: 960
+  image_width: 1282
+  image_height: 875
   button:
     text: Empezar
     link: https://dash.appnodo.com

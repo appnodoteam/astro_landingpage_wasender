@@ -560,3 +560,43 @@ a {
     justify-content: center;
   }
 }
+
+// Logo (marca + palabra), igual al de la app WhaCloud
+.wc-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+
+  &__text {
+    font-family: $font-primary;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    color: $color-header;
+  }
+
+  &__accent {
+    color: $color-brand-strong;
+  }
+
+  &--dark {
+    .wc-logo__text {
+      color: $color-white;
+    }
+
+    .wc-logo__accent {
+      color: $color-brand-on-dark;
+    }
+  }
+}
+
+
+// Capturas de la app: el marco (ventana o teléfono) viene en la imagen.
+// La del teléfono es vertical; se limita para que no domine la sección.
+img[src*="/screens/app-movil"] {
+  display: block;
+  // Las reglas de cada bloque fijan max-width: 100% con más especificidad.
+  max-width: min(340px, 100%) !important;
+  margin-inline: auto;
+}

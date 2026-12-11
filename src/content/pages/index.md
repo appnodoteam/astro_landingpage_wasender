@@ -17,10 +17,10 @@ content_blocks:
       WhaCloud conecta tu CRM, ERP, tienda en línea o sistema propio con WhatsApp
       mediante una API REST simple. Tus agentes responden desde un chat compartido
       y tú ves el seguimiento, las métricas y los reportes de cada conversación.
-    image: /images/screens/bandeja-multiagente.webp
-    image_alt: Bandeja de WhaCloud con conversaciones de WhatsApp en cola y asignadas a agentes
-    image_width: 960
-    image_height: 960
+    image: /images/screens/app-chat-contacto.webp
+    image_alt: Chat de WhatsApp abierto en WhaCloud con la bandeja del equipo y el panel del contacto
+    image_width: 1282
+    image_height: 875
     button:
       text: Empezar ahora
       link: https://dash.appnodo.com
@@ -52,10 +52,10 @@ content_blocks:
     reversed: false
 
   - _bookshop_name: global/feature
-    image: /images/screens/escritorio-y-movil.webp
-    image_alt: WhaCloud abierto en una computadora y en un celular
-    image_width: 1280
-    image_height: 720
+    image: /images/screens/app-movil-bandeja.webp
+    image_alt: Bandeja de WhaCloud en el celular con conversaciones de Ventas y Soporte
+    image_width: 640
+    image_height: 1145
     title: "Chat multiagente: todo tu equipo en el mismo número"
     description: >-
       Las conversaciones llegan a una bandeja compartida. Asígnalas a cada agente,
@@ -82,16 +82,16 @@ content_blocks:
     reversed: false
 
   - _bookshop_name: global/feature
-    image: /images/screens/bandeja-tickets.webp
-    image_alt: Bandeja de tickets de WhaCloud con conversaciones en curso y en cola
-    image_width: 720
-    image_height: 720
-    title: Sobre la API oficial de WhatsApp, sin códigos QR
+    image: /images/screens/app-conectar-meta.webp
+    image_alt: Asistente de WhaCloud para conectar un número con las credenciales de Meta
+    image_width: 1282
+    image_height: 875
+    title: Directo con Meta, sin intermediarios ni códigos QR
     description: >-
-      WhaCloud usa la WhatsApp Cloud API de Meta. Tu número funciona en la nube
-      como cuenta de WhatsApp Business Platform: no depende de un teléfono
-      encendido ni de una sesión de WhatsApp Web que se desconecta, y envías
-      plantillas aprobadas por Meta.
+      WhaCloud usa la WhatsApp Cloud API oficial y conecta tus números con las
+      credenciales de tu propia app de Meta: tus mensajes van directo a Meta. El
+      número funciona en la nube, sin depender de un teléfono encendido ni de una
+      sesión de WhatsApp Web, y envías plantillas aprobadas por Meta.
     button:
       link: /contact/
       text: Hablar con nosotros

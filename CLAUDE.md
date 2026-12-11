@@ -39,6 +39,8 @@ No hay tests, linter ni formateador configurados. Astro es v2 (`astro ^2.4.5`): 
 
 **Colores del tema**: `fetch-theme-color.cjs` lee `data/theme.json` y reescribe en el mismo archivo las variables `$color-*` de `src/styles/_variables.scss`. CloudCannon lo ejecuta en `.cloudcannon/prebuild`; en local hay que correrlo a mano, y modifica un archivo versionado.
 
+**Marca**: el logo y los colores son los de la app (repo `go_whacloud`, `web/src/components/Logo.tsx` y `web/src/index.css`). El logo es SVG en línea en `src/components/logo.jsx` (ícono con degradado + "Wha" y "Cloud"); el favicon es el `favicon.svg` de la app. Las capturas de `public/images/screens/app-*.webp` salen del modo mock de la app; la app sigue en desarrollo, así que los textos no se limitan a lo que ya muestra.
+
 Alias de rutas (tsconfig): `@data/*`, `@components/*`, `@shared/*` (→ `src/shared/astro/*`), `@layouts/*`.
 
 ## CMS

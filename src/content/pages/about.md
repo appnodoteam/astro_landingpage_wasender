@@ -19,10 +19,10 @@ content_blocks:
     button:
       link: /contact/
       text: Hablar con nosotros
-    image: /images/screens/bandeja-multiagente.webp
-    image_alt: Bandeja multiagente de WhaCloud
-    image_width: 960
-    image_height: 960
+    image: /images/screens/app-bandeja.webp
+    image_alt: Bandeja de WhaCloud con conversaciones abiertas, pendientes y resueltas de varios números de WhatsApp
+    image_width: 1282
+    image_height: 875
 
   - _bookshop_name: global/header
     title: Nuestra

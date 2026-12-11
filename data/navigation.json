@@ -1,12 +1,25 @@
 {
-  "logo": "/images/whacloud-h50.png",
-  "logo_alt": "WhaCloud",
   "items": [
-    { "link": "/", "text": "Inicio" },
-    { "link": "/features/", "text": "Funciones" },
-    { "link": "/pricing/", "text": "Precios" },
-    { "link": "/about/", "text": "Nosotros" },
-    { "link": "/contact/", "text": "Contacto" }
+    {
+      "link": "/",
+      "text": "Inicio"
+    },
+    {
+      "link": "/features/",
+      "text": "Funciones"
+    },
+    {
+      "link": "/pricing/",
+      "text": "Precios"
+    },
+    {
+      "link": "/about/",
+      "text": "Nosotros"
+    },
+    {
+      "link": "/contact/",
+      "text": "Contacto"
+    }
   ],
   "btn": {
     "link": "https://dash.appnodo.com",

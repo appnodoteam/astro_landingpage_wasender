@@ -123,10 +123,3 @@
     }
   }
 }
-
-// Logo provisional: se muestra en blanco sobre el fondo oscuro del footer.
-.footer .footer-logo img {
-  filter: brightness(0) invert(1);
-  height: auto;
-  max-width: 212px;
-}

@@ -15,8 +15,8 @@ content_blocks:
     button:
       link: /contact/
       text: Hablar con nosotros
-    image: /images/screens/escritorio-y-movil.webp
-    image_alt: WhaCloud en computadora y celular
-    image_width: 1280
-    image_height: 720
+    image: /images/screens/app-bandeja.webp
+    image_alt: Bandeja de WhaCloud
+    image_width: 1282
+    image_height: 875
 ---

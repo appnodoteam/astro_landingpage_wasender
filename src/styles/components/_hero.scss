@@ -153,3 +153,22 @@
   height: auto;
   max-width: 100%;
 }
+
+// En escritorio la captura ocupa 7 de 12 columnas y queda a la orilla
+// derecha; el texto pierde parte de su sangría para compensar.
+@media (min-width: 992px) {
+  .hero-two-banner {
+    margin-right: 0;
+    padding-right: 1.5rem;
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+  .hero-two-content {
+    padding-left: 4rem;
+  }
+}

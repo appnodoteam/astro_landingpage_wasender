@@ -10,6 +10,11 @@ $extbold-font-weight: 800;
 $base-letter-spacing: 0.5px;
 
 //Colors Variables
+// Paleta de la app WhaCloud (GoWhaCloud/web/src/index.css, convertida de OKLCH).
+// $color-brand-strong: texto de marca sobre fondo claro; $color-brand: acentos.
+$color-brand: #00b8a9;
+$color-brand-strong: #006368;
+$color-brand-on-dark: #2dd4bf;
 
 $color-white: #fff;
 $color-gray: #fcfcfc;
@@ -17,28 +22,28 @@ $color-cyan: #808080;
 $color-cyan-dark: #f3f3f3;
 $color-cyan-light: #5f5f5f;
 //overwritten by site.json -> theme -> primary_color if set
-$color-primary: #0fa882;
-$color-primary-light: #e6ebf4;
+$color-primary: #007373;
+$color-primary-light: #ddf9f4;
 $color-primary-dark: mix($color-primary, $color-white, 12%);
 $color-gray-light: mix($color-primary, $color-white, 2%);
 $color-gray-dark: mix($color-primary, $color-white, 6%);
 //overwritten by site.json -> theme -> secondary_color if set
-$color-secondary: #fffbf3;
+$color-secondary: #f0f8f7;
 $color-secondary-light: mix($color-primary, $color-white, 16%);
 $color-secondary-dark: #f7f8fa;
 //overwritten by site.json -> theme -> anchor_color if set
-$color-anchor: #ffba08;
+$color-anchor: #00b8a9;
 $color-anchor-dark: mix($color-anchor, $color-white, 30%);
 //overwritten by site.json -> theme -> background_effects_color if set
-$color-background-effects: #b6fa8f;
+$color-background-effects: #c6f1ea;
 
-$color-header: #000;
+$color-header: #0c181d;
 $color-header-light: mix($color-anchor, $color-white, 4%);
 $color-header-dark: mix($color-anchor, $color-white, 12%);
-$color-text: #282828;
+$color-text: #1d2b31;
 $color-deactive: #ababab;
 $color-text-dark: #dddddd;
-$color-text-light: #4d4d4d;
+$color-text-light: #58666d;
 
 // Spacer Variables
 $base-padding: 1rem;

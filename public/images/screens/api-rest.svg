@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" width="640" height="600" role="img" aria-labelledby="t">
   <title id="t">Ejemplo de solicitud REST para enviar un mensaje de WhatsApp con WhaCloud</title>
   <defs>
-    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#0b3d32" flood-opacity=".18"/></filter>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#0c2a30" flood-opacity=".18"/></filter>
   </defs>
-  <rect x="40" y="40" width="560" height="330" rx="22" fill="#10201c" filter="url(#s)"/>
+  <rect x="40" y="40" width="560" height="330" rx="22" fill="#0c181d" filter="url(#s)"/>
   <circle cx="74" cy="72" r="7" fill="#ff5f57"/><circle cx="96" cy="72" r="7" fill="#febc2e"/><circle cx="118" cy="72" r="7" fill="#28c840"/>
   <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17">
-    <text x="70" y="128" fill="#6ee7b7">POST</text><text x="122" y="128" fill="#e5f3ef">/messages</text>
+    <text x="70" y="128" fill="#5eead4">POST</text><text x="122" y="128" fill="#e5f3ef">/messages</text>
     <text x="70" y="158" fill="#8aa39b">Authorization: Bearer ••••••••</text>
     <text x="70" y="198" fill="#e5f3ef">{</text>
     <text x="92" y="228" fill="#93c5fd">"to"</text><text x="134" y="228" fill="#e5f3ef">:</text><text x="148" y="228" fill="#fcd34d">"50255550000"</text><text x="276" y="228" fill="#e5f3ef">,</text>
     <text x="92" y="258" fill="#93c5fd">"text"</text><text x="154" y="258" fill="#e5f3ef">:</text><text x="168" y="258" fill="#fcd34d">"Tu pedido #1024 va en camino"</text>
     <text x="70" y="288" fill="#e5f3ef">}</text>
-    <text x="70" y="340" fill="#6ee7b7">200 OK</text><text x="142" y="340" fill="#8aa39b">· enviado</text>
+    <text x="70" y="340" fill="#5eead4">200 OK</text><text x="142" y="340" fill="#8aa39b">· enviado</text>
   </g>
   <g filter="url(#s)">
     <rect x="300" y="390" width="300" height="190" rx="22" fill="#fff"/>
   </g>
-  <rect x="300" y="390" width="300" height="52" rx="22" fill="#0fa882"/>
-  <rect x="300" y="420" width="300" height="22" fill="#0fa882"/>
+  <rect x="300" y="390" width="300" height="52" rx="22" fill="#075e54"/>
+  <rect x="300" y="420" width="300" height="22" fill="#075e54"/>
   <text x="326" y="423" font-family="Sora,Arial,sans-serif" font-size="16" font-weight="600" fill="#fff">WhatsApp</text>
   <rect x="326" y="464" width="248" height="62" rx="14" fill="#dcf8c6"/>
   <text x="342" y="493" font-family="Sora,Arial,sans-serif" font-size="15" fill="#1f2d2a">Tu pedido #1024 va</text>

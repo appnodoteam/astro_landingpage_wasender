@@ -1,5 +1,6 @@
 import footer from "@data/footer.json";
 import Icon from "@components/icon";
+import Logo from "@components/logo";
 
 export default function Footer({}) {
   return (
@@ -9,14 +10,8 @@ export default function Footer({}) {
           <div className="row">
             <div className="col-12 col-lg-4 me-auto order-2 order-lg-1">
               <div className="footer-logo mt-7 mt-md-0">
-                <a href={footer.logo_url}>
-                  <img
-                    src={footer.logo}
-                    alt={footer.logo_alt}
-                    width="212"
-                    height="50"
-                    loading="lazy"
-                  />
+                <a href={footer.logo_url} aria-label="WhaCloud, inicio">
+                  {Logo({ id: "footer-logo", dark: true })}
                 </a>
                 {footer.tagline && <p>{footer.tagline}</p>}
                 <p>

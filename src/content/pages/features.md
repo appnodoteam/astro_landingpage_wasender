@@ -17,10 +17,10 @@ content_blocks:
     button:
       link: https://dash.appnodo.com
       text: Empezar ahora
-    image: /images/screens/escritorio-y-movil.webp
-    image_alt: WhaCloud en computadora y celular
-    image_width: 1280
-    image_height: 720
+    image: /images/screens/app-chat.webp
+    image_alt: Chat de WhatsApp en WhaCloud con la respuesta de un bot y el panel del contacto
+    image_width: 1282
+    image_height: 875
 
   - _bookshop_name: global/header
     title: Funciones
@@ -30,15 +30,16 @@ content_blocks:
       API REST para tus sistemas.
 
   - _bookshop_name: global/feature
-    image: /images/screens/bandeja-tickets.webp
-    image_alt: Bandeja con conversaciones en curso y en cola
-    image_width: 720
-    image_height: 720
+    image: /images/screens/app-movil-bandeja.webp
+    image_alt: Bandeja de WhaCloud en el celular con filtros por estado y por número
+    image_width: 640
+    image_height: 1145
     title: Bandeja compartida y asignación de conversaciones
     description: >-
       Cada conversación entra como ticket a una cola. Los agentes toman o reciben
       chats asignados, los atienden y los marcan como resueltos. Puedes buscar
-      conversaciones anteriores y ver quién está atendiendo cada una.
+      conversaciones anteriores y ver quién está atendiendo cada una, desde la
+      computadora o el celular.
     reversed: false
 
   - _bookshop_name: global/feature
@@ -49,15 +50,15 @@ content_blocks:
       rápido y con el mismo tono.
 
   - _bookshop_name: global/feature
-    image: /images/screens/bandeja-multiagente.webp
-    image_alt: Panel de WhaCloud con el menú de conexiones, tickets, contactos y usuarios
-    image_width: 960
-    image_height: 960
+    image: /images/screens/app-numeros.webp
+    image_alt: Números de WhatsApp conectados en WhaCloud con su estado y calidad en Meta
+    image_width: 1282
+    image_height: 875
     title: Varios números y varias empresas en un solo panel
     description: >-
       Si manejas más de una marca o sucursal, conecta un número de WhatsApp para
-      cada una y atiende todo desde el mismo lugar, con un usuario para cada persona de tu
-      equipo.
+      cada una y atiende todo desde el mismo lugar, con un usuario para cada persona
+      de tu equipo. Ves el estado y la calidad de cada número en Meta.
     reversed: true
 
   - _bookshop_name: global/feature
@@ -73,11 +74,17 @@ content_blocks:
     reversed: false
 
   - _bookshop_name: global/feature
+    image: /images/screens/app-notificaciones.webp
+    image_alt: Configuración de avisos por WhatsApp de los productos de AppNodo
+    image_width: 1282
+    image_height: 875
     title: Recordatorios y notificaciones automáticas
     description: >-
       Avisa a tus clientes de pagos pendientes, citas, entregas o cambios de estado
       sin que nadie tenga que escribirlos. Los mensajes salen solos cuando tu sistema
-      los dispara.
+      los dispara, y los productos de AppNodo, como ClubWallet, Finanzas o POS,
+      también pueden enviar sus avisos por tus números.
+    reversed: true
 
   - _bookshop_name: global/feature
     image: /images/screens/metricas.svg
@@ -92,5 +99,5 @@ content_blocks:
     button:
       link: /pricing/
       text: Ver planes y precios
-    reversed: true
+    reversed: false
 ---

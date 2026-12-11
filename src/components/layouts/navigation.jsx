@@ -1,4 +1,5 @@
 import navigation from "@data/navigation.json";
+import Logo from "@components/logo";
 
 // Se renderiza solo en el servidor (sin client:load). El fondo fijo al hacer
 // scroll y el cambio de fondo del menú móvil los maneja el script en línea de
@@ -15,13 +16,8 @@ export default function Navigation({ pageUrl }) {
         aria-label="Principal"
       >
         <div className="container-fluid">
-          <a className="navbar-brand" href="/">
-            <img
-              src={navigation.logo}
-              alt={navigation.logo_alt}
-              width="212"
-              height="50"
-            />
+          <a className="navbar-brand" href="/" aria-label="WhaCloud, inicio">
+            {Logo({ id: "nav-logo" })}
           </a>
           <button
             className="navbar-toggler"

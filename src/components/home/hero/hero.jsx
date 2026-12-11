@@ -7,7 +7,7 @@ export default function HomeHero(block) {
       <div className="hero-two-shape"></div>
       <div className="container-fluid">
         <div className="row align-items-center">
-          <div className="col-lg-6">
+          <div className="col-lg-6 col-xl-5">
             <div className="hero-two-content">
               {block.eyebrow && <p className="eyebrow">{block.eyebrow}</p>}
               <h1 className="mb-4">{block.title}</h1>
@@ -34,7 +34,7 @@ export default function HomeHero(block) {
               </div>
             </div>
           </div>
-          <div className="col-lg-6">
+          <div className="col-lg-6 col-xl-7">
             <div className="hero-two-banner">
               <img
                 src={block.image}
