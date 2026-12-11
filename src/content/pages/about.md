@@ -36,8 +36,8 @@ content_blocks:
     title: Te ayudamos a empezar
     description: >-
       El mismo equipo que desarrolla WhaCloud te acompaña para conectar tu número,
-      configurar a tus agentes e integrar tus sistemas. Después, el soporte sigue
-      con nosotros.
+      crear las cuentas de tus agentes e integrar tus sistemas. Después, el soporte
+      sigue con nosotros por WhatsApp y correo.
     button:
       link: /contact/
       text: Escríbenos

@@ -3,7 +3,7 @@ _schema: default
 title: Inicio
 seo:
   page_title: API de WhatsApp Business y chat multiagente | WhaCloud
-  page_description: Conecta tu sistema a WhatsApp con la Cloud API oficial. Envía mensajes con un REST simple y atiende en equipo con chat multiagente y reportes.
+  page_description: Conecta tu sistema a WhatsApp con una API REST y atiende con varios asesores en un solo número. Métricas y reportes. 5 USD al mes por número.
   canonical_url:
   featured_image:
   featured_image_alt:
@@ -11,12 +11,12 @@ seo:
   no_index: false
 content_blocks:
   - _bookshop_name: home/hero
-    eyebrow: WhatsApp Cloud API oficial · Un producto de AppNodo
+    eyebrow: Sobre la Cloud API de Meta · Un producto de AppNodo
     title: API de WhatsApp para conectar tu sistema y atender en equipo
     description: >-
       WhaCloud conecta tu CRM, ERP, tienda en línea o sistema propio con WhatsApp
-      mediante una API REST simple. Tus agentes responden desde un chat compartido
-      y tú ves el seguimiento, las métricas y los reportes de cada conversación.
+      mediante una API REST simple. Tus asesores responden desde el mismo número en
+      un chat compartido, y tú ves el seguimiento, las métricas y los reportes.
     image: /images/screens/app-chat-contacto.webp
     image_alt: Chat de WhatsApp abierto en WhaCloud con la bandeja del equipo y el panel del contacto
     image_width: 1282
@@ -29,7 +29,7 @@ content_blocks:
       link: /pricing/
 
   - _bookshop_name: global/header
-    title: Una API y un chat,
+    title: Una API y un chat
     title_suffix: en una sola plataforma
     description: >-
       Integra WhatsApp en tus sistemas sin complicaciones técnicas y atiende a tus
@@ -40,7 +40,7 @@ content_blocks:
     image_alt: Petición REST que envía un mensaje de WhatsApp y el mensaje recibido en el teléfono del cliente
     image_width: 640
     image_height: 600
-    title: Envía mensajes de WhatsApp desde tu sistema con un REST simple
+    title: Envía mensajes de WhatsApp desde tu sistema con una API REST
     description: >-
       Con una petición HTTP envías confirmaciones de pedido, facturas, cotizaciones,
       recordatorios de citas o alertas desde cualquier lenguaje de programación.
@@ -59,8 +59,9 @@ content_blocks:
     title: "Chat multiagente: todo tu equipo en el mismo número"
     description: >-
       Las conversaciones llegan a una bandeja compartida. Asígnalas a cada agente,
-      organízalas en listas, usa respuestas rápidas y marca como resueltas las que
-      ya atendiste. Nadie responde dos veces y ningún cliente se queda sin respuesta.
+      filtra por listas de contactos, usa respuestas rápidas y marca como resueltas
+      las que ya atendiste. Siempre sabes quién atiende cada chat y cuáles siguen
+      pendientes.
     button:
       link: /features/
       text: Ver funciones
@@ -71,7 +72,7 @@ content_blocks:
     image_alt: Reporte de conversaciones abiertas, resueltas y en cola por día
     image_width: 640
     image_height: 560
-    title: Seguimiento, métricas y reportes de cada conversación
+    title: Seguimiento de conversaciones, métricas y reportes
     description: >-
       Mide cuántas conversaciones atiende cada agente, cuántas siguen en cola y
       cuántas se resuelven. Da seguimiento a cada cliente y usa los reportes para
@@ -86,12 +87,12 @@ content_blocks:
     image_alt: Asistente de WhaCloud para conectar un número con las credenciales de Meta
     image_width: 1282
     image_height: 875
-    title: Directo con Meta, sin intermediarios ni códigos QR
+    title: Tu número en la nube, con tus propias credenciales de Meta
     description: >-
-      WhaCloud usa la WhatsApp Cloud API oficial y conecta tus números con las
-      credenciales de tu propia app de Meta: tus mensajes van directo a Meta. El
-      número funciona en la nube, sin depender de un teléfono encendido ni de una
-      sesión de WhatsApp Web, y envías plantillas aprobadas por Meta.
+      WhaCloud usa la API oficial de WhatsApp Business de Meta (Cloud API), no
+      WhatsApp Web ni códigos QR. Conectas tus números con las credenciales de tu
+      propia app de Meta, así que la cuenta sigue siendo tuya. El número funciona
+      sin un teléfono encendido y envías plantillas aprobadas por Meta.
     button:
       link: /contact/
       text: Hablar con nosotros
@@ -108,10 +109,21 @@ content_blocks:
           la Cloud API oficial de Meta. Incluye una API REST para integrar tus
           sistemas y un chat multiagente para que tu equipo atienda desde el mismo
           número.
+      - title: ¿Varios asesores pueden usar el mismo número de WhatsApp?
+        description: >-
+          Sí. Con WhaCloud todo tu equipo atiende desde el mismo número, cada
+          persona con su propio usuario. Las conversaciones se asignan a cada asesor
+          y ves quién atiende cada chat y cuáles siguen pendientes.
+      - title: ¿Me pueden bloquear el número por usar WhaCloud?
+        description: >-
+          WhaCloud usa la API de WhatsApp Business de Meta, no herramientas que
+          automatizan WhatsApp Web. Igual debes cumplir las políticas de WhatsApp:
+          escribir a quien aceptó recibir tus mensajes y usar plantillas aprobadas
+          para iniciar conversaciones.
       - title: ¿Necesito saber programar?
         description: >-
           No para el chat: tu equipo lo usa desde el navegador. La API sirve para
-          conectar tus sistemas; si no tienes programadores puedes usar n8n o
+          conectar tus sistemas; si no tienes quien programe, puedes usar n8n o
           Zapier, o pedirnos ayuda.
       - title: ¿En qué se diferencia de la app de WhatsApp Business?
         description: >-
@@ -126,8 +138,8 @@ content_blocks:
           cualquier lenguaje de programación.
       - title: ¿Cuánto cuesta?
         description: >-
-          $5 dólares al mes por cada número de WhatsApp, con chat multiagente y API
-          incluidos, y sin cobro por mensaje de nuestra parte. Calcula tu total en la
-          página de [precios](/pricing/); para más de 10 números, consulta al
-          equipo de AppNodo.
+          5 USD al mes por cada número de WhatsApp, con el chat multiagente y la API
+          incluidos. WhaCloud no cobra por mensaje: el consumo de WhatsApp lo pagas
+          directo a Meta, con tu propia cuenta. Calcula tu cuota en la página de [precios](/pricing/); para más
+          de 10 números, consulta al equipo de AppNodo.
 ---
