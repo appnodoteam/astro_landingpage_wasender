@@ -17,6 +17,9 @@ export default function Footer({}) {
                 <p>
                   © {new Date().getFullYear()} {footer.copyright}
                 </p>
+                {footer.disclaimer && (
+                  <p className="footer-disclaimer">{footer.disclaimer}</p>
+                )}
               </div>
               <div className="social-icon">
                 <ul className="list-unstyled">

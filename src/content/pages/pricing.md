@@ -1,8 +1,8 @@
 ---
 title: Precios
 seo:
-  page_title: "Precios de WhaCloud: $5 al mes por número de WhatsApp"
-  page_description: WhaCloud cuesta $5 USD al mes por número de WhatsApp, con chat multiagente y API REST. Calcula tu total; para más de 10 números, consúltanos.
+  page_title: "Precio API de WhatsApp: 5 USD al mes por número | WhaCloud"
+  page_description: "Cuánto cuesta la API de WhatsApp con WhaCloud: 5 USD al mes por número. Los mensajes los pagas directo a Meta, sin recargos. Calcula tu total."
   canonical_url:
   featured_image:
   featured_image_alt:
@@ -12,9 +12,10 @@ content_blocks:
   - _bookshop_name: pricing/hero
     title: Precios de WhaCloud
     description: >-
-      Un solo precio: $5 USD al mes por cada número de WhatsApp, con chat
-      multiagente y API REST incluidos. Si necesitas más de 10 números, el
-      equipo de AppNodo te prepara una propuesta.
+      Pagas por la herramienta, no por mensaje: 5 USD al mes por cada número de
+      WhatsApp, con el chat multiagente y la API REST incluidos. El consumo de
+      mensajes lo pagas directo a Meta con tu propia cuenta. Si necesitas más de
+      10 números, el equipo de AppNodo te prepara una propuesta.
 
   - _bookshop_name: pricing/calculator
     title: Calcula tu precio
@@ -36,8 +37,8 @@ content_blocks:
       - item: API REST de integración
       - item: Seguimiento, métricas y reportes
       - item: Recordatorios y notificaciones automáticas
-      - item: Sin cobro por mensaje de nuestra parte
-    note: Meta cobra aparte los mensajes de plantilla, según el país del destinatario.
+      - item: Sin cobro por mensaje ni recargos sobre Meta
+    note: El total es solo la cuota de WhaCloud. El consumo de mensajes lo pagas directo a Meta con tu cuenta, según la categoría de la plantilla y el país del destinatario.
     button:
       text: Empezar
       link: https://dash.appnodo.com
@@ -53,14 +54,24 @@ content_blocks:
   - _bookshop_name: global/faq
     title: Preguntas
     title_suffix: sobre precios
-    description: Cómo se cobra WhaCloud y qué paga Meta por los mensajes de WhatsApp.
+    description: Qué pagas a WhaCloud y qué pagas directo a Meta por los mensajes de WhatsApp.
     FAQ:
-      - title: ¿Cuánto cuesta enviar cada mensaje?
+      - title: ¿WhaCloud cobra por mensaje?
         description: >-
-          WhaCloud no cobra por mensaje: pagas por cada número conectado. Meta cobra aparte los
-          mensajes de plantilla (marketing, utilidad y autenticación) según el país
-          del destinatario. Responder a un cliente que te escribió, dentro de la
-          ventana de atención de 24 horas, no tiene costo de Meta.
+          No. WhaCloud cobra por el uso de la herramienta: una cuota mensual por cada
+          número conectado. El consumo de WhatsApp lo pagas directo a Meta, con tu
+          propia cuenta y sin recargos nuestros. Meta cobra algunas plantillas según
+          su categoría (marketing, utilidad o autenticación) y el país del
+          destinatario. Cuando un cliente te escribe, tienes 24 horas desde su último
+          mensaje para responderle sin cargo de Meta.
+      - title: ¿Cuánto cuesta la API de WhatsApp Business?
+        description: >-
+          Tiene dos partes. Meta cobra por las plantillas que envías, según su
+          categoría y el país del destinatario, y las respuestas dentro de las 24
+          horas desde el último mensaje del cliente no tienen cargo de Meta; ese
+          consumo se le paga directo a Meta. Además, pagas la herramienta con la que
+          atiendes e integras tus sistemas: con WhaCloud son 5 USD al mes por número,
+          sin cobro por mensaje.
       - title: ¿Qué necesito para empezar?
         description: >-
           Una cuenta de Meta Business y un número para conectar a la WhatsApp Cloud
@@ -69,9 +80,9 @@ content_blocks:
         description: >-
           En dólares estadounidenses (USD) o su equivalente en tu moneda local.
       - title: ¿Qué métodos de pago aceptan?
-        description: PayPal y transferencia bancaria.
-      - title: ¿Puedo probar el servicio antes de pagar?
-        description: Sí, ofrecemos una prueba gratuita de 7 días.
+        description: >-
+          Tarjeta de crédito o débito Visa y Mastercard, y PayPal.<span data-geo="GT"
+          hidden> En Guatemala también aceptamos transferencia bancaria.</span>
       - title: ¿Puedo agregar o quitar números?
         description: >-
           Sí. Puedes cambiar la cantidad de números o cancelar tu suscripción en

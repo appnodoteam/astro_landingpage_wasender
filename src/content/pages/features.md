@@ -1,8 +1,8 @@
 ---
 title: Funciones
 seo:
-  page_title: "WhatsApp multiagente y API REST: funciones | WhaCloud"
-  page_description: Bandeja compartida, asignación de chats, respuestas rápidas, varios números, API REST para enviar mensajes y documentos, métricas y reportes.
+  page_title: "WhatsApp multiagente: varios asesores, un número | WhaCloud"
+  page_description: "Varios asesores atienden el mismo número de WhatsApp: bandeja compartida, asignación de chats, respuestas rápidas, API REST, métricas y reportes."
   canonical_url:
   featured_image:
   featured_image_alt:
@@ -26,8 +26,8 @@ content_blocks:
     title: Funciones
     title_suffix: de WhaCloud
     description: >-
-      Una plataforma sobre la WhatsApp Cloud API oficial, con chat para tu equipo y
-      API REST para tus sistemas.
+      WhaCloud usa la WhatsApp Cloud API de Meta y le suma un chat para tu equipo y
+      una API REST para tus sistemas.
 
   - _bookshop_name: global/feature
     image: /images/screens/app-movil-bandeja.webp
@@ -36,8 +36,8 @@ content_blocks:
     image_height: 1145
     title: Bandeja compartida y asignación de conversaciones
     description: >-
-      Cada conversación entra como ticket a una cola. Los agentes toman o reciben
-      chats asignados, los atienden y los marcan como resueltos. Puedes buscar
+      Las conversaciones llegan a una bandeja compartida. Cada agente toma un chat
+      pendiente o atiende los que le asignan, y lo marca como resuelto al terminar. Puedes buscar
       conversaciones anteriores y ver quién está atendiendo cada una, desde la
       computadora o el celular.
     reversed: false
@@ -69,8 +69,9 @@ content_blocks:
     title: API REST para enviar mensajes y documentos
     description: >-
       Envía textos, facturas en PDF, cotizaciones o comprobantes con una petición
-      HTTP autenticada. La API es la misma desde cualquier lenguaje (PHP, Node.js,
-      Python, Java, .NET, Go) y desde herramientas como n8n o Zapier.
+      HTTP autenticada. Funciona desde cualquier lenguaje que haga peticiones HTTP
+      (PHP, JavaScript, Python, Java, C# o Go) y desde herramientas como n8n o
+      Zapier.
     reversed: false
 
   - _bookshop_name: global/feature
@@ -82,8 +83,9 @@ content_blocks:
     description: >-
       Avisa a tus clientes de pagos pendientes, citas, entregas o cambios de estado
       sin que nadie tenga que escribirlos. Los mensajes salen solos cuando tu sistema
-      los dispara, y los productos de AppNodo, como ClubWallet, Finanzas o POS,
-      también pueden enviar sus avisos por tus números.
+      los dispara: tu facturación, punto de venta, ERP o tienda en línea. Los
+      productos de AppNodo, como ClubWallet, Finanzas o POS, también pueden enviar
+      sus avisos por tus números.
     reversed: true
 
   - _bookshop_name: global/feature
