@@ -98,6 +98,6 @@ content_blocks:
       para mejorar la atención.
     button:
       link: /pricing/
-      text: Ver planes y precios
+      text: Calcula tu precio
     reversed: false
 ---

@@ -600,3 +600,67 @@ img[src*="/screens/app-movil"] {
   max-width: min(340px, 100%) !important;
   margin-inline: auto;
 }
+
+// Botón flotante de WhatsApp (Layout.astro). Verde de WhatsApp para que se
+// reconozca al instante; la etiqueta solo aparece en pantallas anchas.
+.wa-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1030;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 58px;
+  min-width: 58px;
+  padding: 0 14px;
+  justify-content: center;
+  border-radius: 999px;
+  background: #25d366;
+  color: $color-white;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(12, 42, 48, 0.25), 0 2px 6px rgba(12, 42, 48, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $color-white;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(12, 42, 48, 0.3), 0 3px 8px rgba(12, 42, 48, 0.15);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(37, 211, 102, 0.45);
+    outline-offset: 3px;
+  }
+
+  .wa-float-label {
+    display: none;
+    padding-right: 6px;
+  }
+
+  @media (min-width: 992px) {
+    padding: 0 20px 0 16px;
+
+    .wa-float-label {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    right: 16px;
+    bottom: 16px;
+    height: 54px;
+    min-width: 54px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}

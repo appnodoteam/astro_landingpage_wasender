@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Landing de **WhaCloud** (https://whacloud.com), producto de AppNodo: plataforma sobre la WhatsApp Cloud API oficial con chat multiagente y una API REST simple para integrar otros sistemas, con seguimiento, métricas y reportes. Nació de la plantilla "Sendit" de CloudCannon; el contenido demo (blog, login, signup, términos) ya se eliminó. Todo el texto está en español (`<html lang="es">`).
 
-No inventes datos del producto (precios, límites, endpoints de la API, cifras): los precios viven en `src/content/pages/pricing.md` y el marcado `SoftwareApplication` los lee de ahí. Los datos de contacto y las páginas legales son los de appnodo.com (`data/site.json` → `publisher`).
+No inventes datos del producto (precios, límites, endpoints de la API, cifras). El precio es por número de WhatsApp y vive en el bloque `pricing/calculator` de `src/content/pages/pricing.md` (`price_per_number`, tope `max`; pasado el tope se muestra el contacto con AppNodo); el marcado `SoftwareApplication` lo lee de ahí. El script de la calculadora está en `Layout.astro` (atributos `data-calc*`). Los datos de contacto y las páginas legales son los de appnodo.com (`data/site.json` → `publisher`).
 
 ## Comandos
 

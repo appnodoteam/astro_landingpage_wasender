@@ -123,3 +123,9 @@
     }
   }
 }
+
+// Correos y enlaces largos (soporte@appnodo.com) no deben ensanchar la página
+// en el celular: eso desplaza los elementos fijos, como el botón de WhatsApp.
+.footer a {
+  overflow-wrap: anywhere;
+}

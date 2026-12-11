@@ -78,7 +78,7 @@ content_blocks:
       mejorar tiempos de respuesta y ventas.
     button:
       link: /pricing/
-      text: Ver planes
+      text: Ver precios
     reversed: false
 
   - _bookshop_name: global/feature
@@ -126,7 +126,8 @@ content_blocks:
           cualquier lenguaje de programación.
       - title: ¿Cuánto cuesta?
         description: >-
-          Hay planes para enviar mensajes por API y para equipos multiagente, en
-          dólares y sin cobro por mensaje de nuestra parte. Consulta el detalle en
-          la página de [precios](/pricing/).
+          $5 dólares al mes por cada número de WhatsApp, con chat multiagente y API
+          incluidos, y sin cobro por mensaje de nuestra parte. Calcula tu total en la
+          página de [precios](/pricing/); para más de 10 números, consulta al
+          equipo de AppNodo.
 ---
