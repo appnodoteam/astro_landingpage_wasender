@@ -3,19 +3,25 @@ spec:
   structures:
     - content_blocks
   label: Home Hero
-  description: Home Hero section
+  description: Hero de la página de inicio (lleva el H1)
   icon: "cottage"
   tags: ["hero"]
 
 # Defines the structure of this component, as well as the default values
 blueprint:
-  title: Email Marketing is the Future for Growing Your Business Revenues
-  description: We believe that a good email marketing strategy is the key to growth. So we’re helping you grow your business with tools and resources that make email marketing easy.
-  image: /images/hero/hero-image-2.png
-  image_alt: Dashboard with reports
+  eyebrow: WhatsApp Cloud API oficial
+  title: API de WhatsApp para integrar con tu sistema
+  description: Envía y recibe mensajes de WhatsApp desde tu sistema con un REST simple.
+  image: /images/screens/bandeja-multiagente.webp
+  image_alt: Bandeja multiagente de WhaCloud
+  image_width: 960
+  image_height: 960
   button:
-    text: Try This Free
-    link: /signup
+    text: Empezar
+    link: https://dash.appnodo.com
+  secondary_button:
+    text: Ver precios
+    link: /pricing/
 
 # Overrides any fields in the blueprint when viewing this component in the component browser
 preview:
@@ -24,3 +30,7 @@ preview:
 _inputs:
   description:
     type: markdown
+  eyebrow:
+    comment: Texto corto encima del H1
+  title:
+    comment: H1 de la página. Usa la frase que busca el cliente.

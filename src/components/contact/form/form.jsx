@@ -1,4 +1,10 @@
+import Icon from "@components/icon";
+
+// El formulario no tiene backend: al enviarlo, el script de Layout.astro arma
+// el mensaje y abre WhatsApp (wa.me) con el texto ya escrito. Sin JavaScript,
+// el enlace directo a WhatsApp sigue funcionando.
 export default function ContactForm(block) {
+  const waNumber = (block.whatsapp?.number || "").replace(/\D/g, "");
   return (
     <section className="contact">
       <div className="container">
@@ -8,141 +14,90 @@ export default function ContactForm(block) {
               <div className="address">
                 {block.address && (
                   <>
-                    <h3>{block.address.heading}</h3>
+                    <h2 className="h3">{block.address.heading}</h2>
                     <p>{block.address.address}</p>
                   </>
                 )}
-                <div className="item mb-4">
-                  {block.phone && (
-                    <>
-                      <h3>{block.phone.heading}</h3>
-                      <a href={`tel:${block.phone.cell}`}>
-                        {block.phone.cell}
-                        <span>
-                          <img
-                            src={block.phone.image}
-                            alt={block.phone.image_alt}
-                            loading="lazy"
-                          />
-                        </span>
-                      </a>
-                    </>
-                  )}
-                </div>
-                <div className="item">
-                  {block.email && (
-                    <>
-                      <h3>{block.email.heading}</h3>
-                      <a href={`mailto:${block.email.email}`}>
-                        {block.email.email}
-                        <span>
-                          <img
-                            src={block.email.image}
-                            alt={block.email.image_alt}
-                            loading="lazy"
-                          />
-                        </span>
-                      </a>
-                    </>
-                  )}
-                </div>
+                {block.whatsapp && (
+                  <div className="item mb-4">
+                    <h2 className="h3">{block.whatsapp.heading}</h2>
+                    <a href={`https://wa.me/${waNumber}`} rel="noopener">
+                      {block.whatsapp.label}
+                      <span>
+                        {Icon({ icon: "WhatsApp", size: 24 })}
+                      </span>
+                    </a>
+                  </div>
+                )}
+                {block.phone && (
+                  <div className="item mb-4">
+                    <h2 className="h3">{block.phone.heading}</h2>
+                    <a href={`tel:${block.phone.cell.replace(/[^\d+]/g, "")}`}>
+                      {block.phone.cell}
+                      <span>
+                        <img src={block.phone.image} alt="" width="24" height="24" loading="lazy" />
+                      </span>
+                    </a>
+                  </div>
+                )}
+                {block.email && (
+                  <div className="item">
+                    <h2 className="h3">{block.email.heading}</h2>
+                    <a href={`mailto:${block.email.email}`}>
+                      {block.email.email}
+                      <span>
+                        <img src={block.email.image} alt="" width="24" height="24" loading="lazy" />
+                      </span>
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           </div>
           <div className="col-lg-6 order-1 order-lg-2">
             <div className="contact-form">
               {block.form && (
-                <>
-                  <form method="post" onsubmit="return false;">
-                    <h3>{block.form.heading}</h3>
-                    {block.form.fullname && (
-                      <>
-                        <div className="col-md-12">
-                          <label htmlFor="Name" className="label">
-                            {block.form.fullname.heading}
-                          </label>
-                          <input
-                            type="text"
-                            className="form-control"
-                            id="Name"
-                            name="name"
-                            placeholder={block.form.fullname.placeholder}
-                            required=""
-                          />
-                        </div>
-                      </>
-                    )}
-                    {block.form.phone_number && (
-                      <>
-                        <div className="col-md-12">
-                          <label htmlFor="phone-number" className="label">
-                            {block.form.phone_number.heading}
-                          </label>
-                          <input
-                            type="tel"
-                            className="form-control"
-                            id="phone-number"
-                            name="phone-number"
-                            placeholder={block.form.phone_number.placeholder}
-                            required=""
-                          />
-                        </div>
-                      </>
-                    )}
-                    {block.form.email && (
-                      <>
-                        <div className="col-md-12">
-                          <label htmlFor="email" className="label">
-                            {block.form.email.heading}
-                          </label>
-                          <input
-                            type="email"
-                            className="form-control mb-6"
-                            id="email"
-                            name="_replyto"
-                            placeholder={block.form.email.placeholder}
-                            required=""
-                          />
-                        </div>
-                      </>
-                    )}
-                    {block.form.message && (
-                      <>
-                        <div className="col-md-12">
-                          <label htmlFor="message" className="label">
-                            {block.form.message.heading}
-                          </label>
-                          <textarea
-                            className="form-control mb-4"
-                            id="floatingTextarea2"
-                            name="message"
-                            placeholder={block.form.message.placeholder}
-                            rows="8"
-                            spellCheck="false"
-                          />
-                        </div>
-                      </>
-                    )}
-                    <input
-                      type="text"
-                      name="_gotcha"
-                      style={{ display: "none" }}
-                    />
-
-                    {block.form.submit_button && (
-                      <div className="col-12">
-                        <button
-                          type="submit"
-                          className="btn btn-primary btn-lg mt-7"
-                        >
-                          <span className="position-relative">
-                            {block.form.submit_button.text}
-                          </span>
-                        </button>
-                      </div>
-                    )}
-                  </form>
-                </>
+                <form data-whatsapp={waNumber}>
+                  <h2 className="h3">{block.form.heading}</h2>
+                  {block.form.intro && <p>{block.form.intro}</p>}
+                  {block.form.fields.map((field) => (
+                    <div className="col-md-12" key={field.name}>
+                      <label htmlFor={`contact-${field.name}`} className="label">
+                        {field.heading}
+                      </label>
+                      {field.type === "textarea" ? (
+                        <textarea
+                          className="form-control mb-4"
+                          id={`contact-${field.name}`}
+                          name={field.name}
+                          placeholder={field.placeholder}
+                          rows="6"
+                          required={field.required}
+                        />
+                      ) : (
+                        <input
+                          type={field.type || "text"}
+                          className="form-control mb-4"
+                          id={`contact-${field.name}`}
+                          name={field.name}
+                          data-label={field.heading}
+                          placeholder={field.placeholder}
+                          autoComplete={field.autocomplete}
+                          required={field.required}
+                        />
+                      )}
+                    </div>
+                  ))}
+                  {block.form.submit_button && (
+                    <div className="col-12">
+                      <button type="submit" className="btn btn-primary btn-lg mt-3">
+                        <span className="position-relative">
+                          {block.form.submit_button.text}
+                        </span>
+                      </button>
+                    </div>
+                  )}
+                </form>
               )}
               <div className="effect"></div>
             </div>
@@ -150,6 +105,5 @@ export default function ContactForm(block) {
         </div>
       </div>
     </section>
-    
   );
 }

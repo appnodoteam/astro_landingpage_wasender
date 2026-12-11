@@ -9,10 +9,8 @@ spec:
 
 # Defines the structure of this component, as well as the default values
 blueprint:
-  title: Let&#39;s talk.
-  description: We take our commitment to our users seriously. Have a question or
-    suggestion? Feel free to drop us a message!
-
+  title: Hablemos de tu integración con WhatsApp
+  description: Cuéntanos qué sistema quieres conectar o cuántas personas atenderán.
 # Overrides any fields in the blueprint when viewing this component in the component browser
 preview:
 

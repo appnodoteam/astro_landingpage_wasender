@@ -1,75 +1,39 @@
 {
-  "logo": "/images/wacloud-h50.png",
+  "logo": "/images/whacloud-h50.png",
+  "logo_alt": "WhaCloud",
   "logo_url": "/",
-  "copyright": "AppNodo. All rights reserved.",
+  "tagline": "WhaCloud es un producto de AppNodo: API de WhatsApp Cloud y chat multiagente para empresas.",
+  "copyright": "AppNodo. Todos los derechos reservados.",
   "social": [
-    {
-      "link": "https://www.facebook.com/appnod0",
-      "social_icon": "ph-facebook-logo"
-    },
-    {
-      "link": "https://www.instagram.com/appnodo",
-      "social_icon": "ph-instagram-logo"
-    },
-    {
-      "link": "https://www.twitter.com/appnodo",
-      "social_icon": "ph-twitter-logo"
-    },
-    {
-      "link": "https://www.github.com/appnodoteam",
-      "social_icon": "ph-github-logo"
-    },
-    {
-      "link": "https://www.youtube.com/appnodo",
-      "social_icon": "ph-youtube-logo"
-    }
+    { "link": "https://www.facebook.com/appnod0", "icon": "Facebook", "label": "Facebook de AppNodo" },
+    { "link": "https://www.instagram.com/appnodo", "icon": "Instagram", "label": "Instagram de AppNodo" },
+    { "link": "https://www.youtube.com/appnodo", "icon": "YouTube", "label": "YouTube de AppNodo" },
+    { "link": "https://github.com/appnodoteam", "icon": "GitHub", "label": "GitHub de AppNodo" }
   ],
   "sections": [
     {
-      "title": "Main Pages",
+      "title": "WhaCloud",
       "links": [
-        {
-          "link": "/",
-          "text": "Inicio"
-        },
-        {
-          "link": "/features/",
-          "text": "Características"
-        },
-        {
-          "link": "/pricing/",
-          "text": "Precios"
-        },
-        {
-          "link": "/about/",
-          "text": "Acerca de"
-        }
-      ]
-    },
-    {
-      "title": "Empresa",
-      "links": [
-        {
-          "link": "https://dash.appnodo.com",
-          "text": "Panel de Control"
-        },
-        {
-          "link": "https://industriasmultimedia.com",
-          "text": "Proveedor de Hosting"
-        }
+        { "link": "/features/", "text": "Funciones" },
+        { "link": "/pricing/", "text": "Precios" },
+        { "link": "/about/", "text": "Nosotros" },
+        { "link": "https://dash.appnodo.com", "text": "Entrar al panel" }
       ]
     },
     {
       "title": "Contacto",
       "links": [
-        {
-          "link": "https://appnodo.com/contacto",
-          "text": "Contacto"
-        },
-        {
-          "link": "https://iimm.biz/w",
-          "text": "WhatsApp"
-        }
+        { "link": "/contact/", "text": "Escríbenos" },
+        { "link": "https://wa.me/50258852471", "text": "WhatsApp" },
+        { "link": "mailto:soporte@appnodo.com", "text": "soporte@appnodo.com" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "link": "https://appnodo.com/es/legal/privacidad/", "text": "Privacidad" },
+        { "link": "https://appnodo.com/es/legal/terminos/", "text": "Términos y condiciones" },
+        { "link": "https://appnodo.com/es/legal/cookies/", "text": "Cookies" }
       ]
     }
   ]

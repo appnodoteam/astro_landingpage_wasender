@@ -186,7 +186,7 @@
           letter-spacing: -0.4px;
           font-family: $font-secondary;
 
-          i {
+          i, .icon {
             margin-right: $base-margin * 1.1;
             color: $color-primary;
 
@@ -254,7 +254,7 @@
     .section-header {
       padding: 0 0 $base-padding * 1;
 
-      h2 {
+      h1, h2 {
         font-size: $base-font-size * 4;
         line-height: 80px;
         margin-bottom: $base-margin * 1.5;
@@ -515,7 +515,7 @@
             }
 
             td {
-              i {
+              i, .icon {
                 color: $color-primary;
                 display: block;
                 padding: 50px 0 20px;
@@ -552,5 +552,21 @@
 
   @include media-breakpoint-down-md {
     margin-top: -$base-margin * 25;
+  }
+}
+.pricing .pricing-item {
+  .pricing-period {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-left: 4px;
+    color: $color-text-light;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+  }
+
+  .icon.deactive {
+    color: $color-deactive;
   }
 }

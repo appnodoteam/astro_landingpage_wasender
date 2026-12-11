@@ -1,9 +1,22 @@
 {
-  "site_title": "WaSender",
-  "description": "CRM Multiagente para WhatsApp, sus agentes pueden atender a varios clientes a la vez, con el mismo número de WhatsApp Business.",
-  "favicon_icon": "/images/favicon.ico",
-  "favicon_image": "/images/favicon.png",
-  "twitter_site": "@appnodo",
-  "image": "/images/feature/feature-hero.png",
-  "image_alt": "/images/feature/feature-hero.png"
+  "site_title": "WhaCloud",
+  "description": "API de WhatsApp Cloud oficial con chat multiagente. Envía mensajes desde tu sistema con un REST simple y atiende en equipo con métricas y reportes.",
+  "image": "/images/whacloud_cover.jpeg",
+  "image_width": 1200,
+  "image_height": 630,
+  "image_alt": "WhaCloud: plataforma multiagente para WhatsApp",
+  "locale": "es_LA",
+  "theme_color": "#0fa882",
+  "app_url": "https://dash.appnodo.com",
+  "publisher": {
+    "id": "https://appnodo.com#organization",
+    "name": "AppNodo",
+    "url": "https://appnodo.com",
+    "logo": "https://appnodo.com/branding/appnodo-logo.png",
+    "email": "soporte@appnodo.com",
+    "telephone": "+502 5885 2471",
+    "whatsapp": "https://wa.me/50258852471",
+    "address_locality": "Ciudad de Guatemala",
+    "address_country": "GT"
+  }
 }

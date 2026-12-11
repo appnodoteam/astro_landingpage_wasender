@@ -4,14 +4,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Qué es
 
-Landing de marketing de **WhaCloud** (API para enviar mensajes de WhatsApp, https://whacloud.com), construida sobre la plantilla "Sendit" de CloudCannon para Astro. Los textos del sitio están en español (`<html lang="es">`); todavía queda bastante contenido de demostración en inglés de la plantilla original (posts del blog, algunos blueprints de componentes).
+Landing de **WhaCloud** (https://whacloud.com), producto de AppNodo: plataforma sobre la WhatsApp Cloud API oficial con chat multiagente y una API REST simple para integrar otros sistemas, con seguimiento, métricas y reportes. Nació de la plantilla "Sendit" de CloudCannon; el contenido demo (blog, login, signup, términos) ya se eliminó. Todo el texto está en español (`<html lang="es">`).
+
+No inventes datos del producto (precios, límites, endpoints de la API, cifras): los precios viven en `src/content/pages/pricing.md` y el marcado `SoftwareApplication` los lee de ahí. Los datos de contacto y las páginas legales son los de appnodo.com (`data/site.json` → `publisher`).
 
 ## Comandos
 
 ```bash
 npm install
 npm run dev        # astro dev --host (expuesto en la red local)
-npm run build      # build estático a dist/
+npm run build      # build estático a dist/ (incluye sitemap.xml y robots.txt)
 npm run preview
 npm run prebuild:fetch-theme-color   # NO lo ejecuta `build` automáticamente; ver "Colores del tema"
 npm run bookshop   # regenera los metadatos de componentes Bookshop para CloudCannon
@@ -25,11 +27,15 @@ No hay tests, linter ni formateador configurados. Astro es v2 (`astro ^2.4.5`): 
 
 **Resolución de componentes** (`src/shared/astro/page.jsx`): todos los `src/components/**/*.jsx` se importan por glob y se indexan por ruta, eliminando el último segmento si se repite: `components/home/hero/hero.jsx` → `home/hero`. Para agregar un bloque: crear `src/components/<sección>/<nombre>/<nombre>.jsx` (React, renderizado en servidor) junto con su `<nombre>.bookshop.yml` (spec/blueprint para el editor de CloudCannon) y referenciarlo como `_bookshop_name: <sección>/<nombre>` en el frontmatter de una página. Un `_bookshop_name` mal escrito rompe el build con un componente indefinido.
 
-**Colecciones de contenido** (`src/content/config.ts`): `pages` es la unión de un esquema de página normal (requiere `content_blocks`) y `paginated_collection` (p. ej. `blog.md`, que aporta `page_size` y título a `src/pages/blog/[...page].astro` y `tags/[tag]/[...page].astro`). Los posts del `blog` están en `src/content/blog/`. `src/pages/feed.xml.js` genera el RSS.
+**Colección de contenido** (`src/content/config.ts`): solo `pages`. Cada página tiene `title` (se usa en el breadcrumb y como `<title>` "<title> | WhaCloud") y un objeto `seo` opcional; `seo.page_title` sobrescribe el `<title>` completo y `seo.no_index` la saca del sitemap y le quita el canonical.
 
-**Datos globales** en `data/*.json` (importados con `@data/*`): `site.json` (título del sitio, descripción/imagen SEO por defecto, usados en `Layout.astro`), `navigation.json`, `footer.json`, `company.json`, `theme.json`. El SEO de cada página sale del objeto `seo` de su frontmatter y, si falta, de `site.json`. La URL base canónica es `site` en `astro.config.mjs`.
+**SEO**: `Layout.astro` genera title, description, canonical (con barra final), Open Graph/Twitter con URLs absolutas y un `@graph` JSON-LD (Organization de AppNodo por `@id`, WebSite, WebPage con BreadcrumbList y, en inicio/funciones/precios, `SoftwareApplication` con ofertas leídas de `pricing.md`). No se usa `FAQPage` (Google lo retiró). `src/pages/sitemap.xml.js` y `robots.txt.js` son endpoints propios, sin dependencias.
 
-**Estilos y JS**: SCSS en `src/styles/` (`theme.scss` importa los parciales de cada componente desde `styles/components/`). Bootstrap, Phosphor Icons, jQuery, CountUp y Magnific Popup se cargan como archivos estáticos desde `public/vendor/` en `Layout.astro`, junto con `public/js/script.js`; no vienen de npm.
+**Datos globales** en `data/*.json` (importados con `@data/*`): `site.json` (título, descripción e imagen SEO por defecto, `publisher` con los datos de AppNodo), `navigation.json`, `footer.json`, `theme.json`. El SEO de cada página sale del objeto `seo` de su frontmatter y, si falta, de `site.json`. La URL base canónica es `site` en `astro.config.mjs`.
+
+**Estilos y JS**: SCSS en `src/styles/` (`theme.scss` importa los parciales de cada componente desde `styles/components/`). Solo Bootstrap (CSS y bundle JS con `defer`, para el menú móvil y el acordeón de FAQ) se carga desde `public/vendor/`. No se hidrata React en el cliente: la navegación es estática y el script en línea de `Layout.astro` maneja el menú fijo y el formulario de contacto (abre `wa.me` con el mensaje armado). Los íconos son SVG en línea (`src/components/icon.jsx`).
+
+**Gotcha de Bookshop**: su plugin de Vite reescribe cada `.jsx` de `src/components` y falla ("Unexpected token") con subcomponentes JSX que reciben props como `size={28}`. Dentro de esos archivos llama a los ayudantes como función (`{Icon({ icon: "Check", size: 20 })}`) en vez de `<Icon … />`. Un componente sin props debe declararse `function X({})`.
 
 **Colores del tema**: `fetch-theme-color.cjs` lee `data/theme.json` y reescribe en el mismo archivo las variables `$color-*` de `src/styles/_variables.scss`. CloudCannon lo ejecuta en `.cloudcannon/prebuild`; en local hay que correrlo a mano, y modifica un archivo versionado.
 
@@ -41,4 +47,4 @@ El sitio se edita en CloudCannon con edición visual en vivo de Bookshop (`cloud
 
 ## Git
 
-Git Flow: se trabaja en `develop` y se libera con ramas `release/v0.0.NN` que se fusionan en `master`. El remoto también tiene una rama `main` (origin/HEAD) que quedó de la plantilla original.
+Git Flow: ramas `feature/*` desde `develop`; se libera con ramas `release/v0.0.NN` que se fusionan en `master`. El sitio en producción se compila desde `master` (Cloudflare) con `npm run build`, sin correr el script de colores, así que `_variables.scss` y `data/theme.json` deben coincidir. El remoto también tiene una rama `main` (origin/HEAD) que quedó de la plantilla original.

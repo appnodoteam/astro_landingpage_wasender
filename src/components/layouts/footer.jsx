@@ -1,4 +1,5 @@
 import footer from "@data/footer.json";
+import Icon from "@components/icon";
 
 export default function Footer({}) {
   return (
@@ -8,24 +9,26 @@ export default function Footer({}) {
           <div className="row">
             <div className="col-12 col-lg-4 me-auto order-2 order-lg-1">
               <div className="footer-logo mt-7 mt-md-0">
-                <a href={footer.logo_url} className="">
-                  <img src={footer.logo} alt="logo" />
+                <a href={footer.logo_url}>
+                  <img
+                    src={footer.logo}
+                    alt={footer.logo_alt}
+                    width="212"
+                    height="50"
+                    loading="lazy"
+                  />
                 </a>
+                {footer.tagline && <p>{footer.tagline}</p>}
                 <p>
-                  © Copyright <span>{new Date().getFullYear()}</span>{" "}
-                  {footer.copyright}
+                  © {new Date().getFullYear()} {footer.copyright}
                 </p>
               </div>
               <div className="social-icon">
                 <ul className="list-unstyled">
                   {footer.social.map((link, i) => (
                     <li key={i}>
-                      <a href={`${link.link}`}>
-                        <i className={link.icon} aria-hidden="true">
-                          <span className="visually-hidden">
-                            {link.icon_alt}
-                          </span>
-                        </i>
+                      <a href={link.link} aria-label={link.label} rel="noopener">
+                        {Icon({ icon: link.icon, size: 28 })}
                       </a>
                     </li>
                   ))}
@@ -36,11 +39,11 @@ export default function Footer({}) {
             {footer.sections.map((section, i) => (
               <div className="col-6 col-md-3 col-lg-2 order-1" key={i}>
                 <div className="footer-widget">
-                  <h3 className="">{section.title}</h3>
+                  <h2 className="h3">{section.title}</h2>
                   <ul className="list-unstyled">
-                    {section.links.map((link, i) => (
-                      <li key={i}>
-                        <a href={`${link.link}`}>{link.text}</a>
+                    {section.links.map((link, j) => (
+                      <li key={j}>
+                        <a href={link.link}>{link.text}</a>
                       </li>
                     ))}
                   </ul>

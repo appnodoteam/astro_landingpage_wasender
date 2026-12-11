@@ -59,7 +59,7 @@
         padding-top: $base-padding * 3.1;
       }
 
-      h3 {
+      h2, h3 {
         font-size: $base-font-size * 1.6;
         font-weight: 600;
         margin-bottom: $base-margin * 0.8;
@@ -80,7 +80,7 @@
         border-radius: 10px;
         padding: $base-padding * 0.9 $base-padding * 1.25;
 
-        h3 {
+        h2, h3 {
           font-size: $base-font-size * 0.8;
           font-weight: 300;
           color: $color-text-light;
@@ -120,7 +120,7 @@
         padding: $base-padding * 2.5 $base-padding * 1.25 $base-padding * 1.25;
       }
 
-      h3 {
+      h2, h3 {
         font-size: $base-font-size * 1.9;
         margin-bottom: $base-margin * 3;
       }

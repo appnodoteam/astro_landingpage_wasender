@@ -9,15 +9,16 @@ spec:
 
 # Defines the structure of this component, as well as the default values
 blueprint:
-  image: /images/feature/feature-card-one.png
-  image_alt: Message inbox
-  title: Text Message in One Minute
-  description: We believe that a good email marketing strategy is the key to growth. So we’re helping you grow your business with tools and resources that make email marketing easy.
+  image: /images/screens/bandeja-tickets.webp
+  image_alt: Descripción de la imagen
+  image_width: 720
+  image_height: 720
+  title: Título de la función
+  description: Qué hace y por qué le sirve al cliente. La imagen es opcional.
   button:
-    link: /signup
-    text: Try This Free
+    link: /features/
+    text: Ver funciones
   reversed: false
-
 # Overrides any fields in the blueprint when viewing this component in the component browser
 preview:
 

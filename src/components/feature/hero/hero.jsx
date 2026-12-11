@@ -16,12 +16,8 @@ export default function FeatureHero(block) {
               />
               <div className="d-block mb-6">
                 {block.button && (
-                  <a
-                    href={block.button.link}
-                    className="btn btn-primary btn-lg"
-                  >
-                    {" "}
-                    {block.button.text}{" "}
+                  <a href={block.button.link} className="btn btn-primary btn-lg">
+                    {block.button.text}
                   </a>
                 )}
               </div>
@@ -29,11 +25,18 @@ export default function FeatureHero(block) {
           </div>
           <div className="col-lg-6">
             <div className="feature-hero-banner">
-              <img src={block.image} alt={block.image_alt} loading="lazy" />
+              <img
+                src={block.image}
+                alt={block.image_alt}
+                width={block.image_width}
+                height={block.image_height}
+                fetchpriority="high"
+                decoding="async"
+              />
               <div className="shape">
                 <img
                   src="/images/feature/effect-4.png"
-                  alt="shape"
+                  alt=""
                   loading="lazy"
                 />
               </div>
