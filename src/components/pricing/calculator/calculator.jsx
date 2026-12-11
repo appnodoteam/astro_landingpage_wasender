@@ -67,7 +67,7 @@ export default function PricingCalculator(block) {
                 <div className="pricing-calc-scale" aria-hidden="true">
                   <span>{min}</span>
                   <span>{max}</span>
-                  <span>{max}+</span>
+                  <span>{max + 1}+</span>
                 </div>
 
                 {block.features && block.features.length > 0 && (
@@ -86,7 +86,7 @@ export default function PricingCalculator(block) {
             <div className="col-lg-5">
               <div className="pricing-calc-summary" aria-live="polite">
                 <div data-calc-normal>
-                  <p className="pricing-calc-summary-label">Total</p>
+                  <p className="pricing-calc-summary-label">Total de WhaCloud</p>
                   <p className="pricing-calc-total">
                     {symbol}
                     <span data-calc-total>{money(initial * price)}</span>

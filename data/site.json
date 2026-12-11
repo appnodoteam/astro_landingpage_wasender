@@ -1,6 +1,6 @@
 {
   "site_title": "WhaCloud",
-  "description": "API de WhatsApp Cloud oficial con chat multiagente. Envía mensajes desde tu sistema con un REST simple y atiende en equipo con métricas y reportes.",
+  "description": "WhaCloud usa la WhatsApp Cloud API de Meta: conecta tus sistemas con una API REST y atiende con varios asesores en un solo número, con métricas y reportes.",
   "image": "/images/og-whacloud.jpg",
   "image_width": 1200,
   "image_height": 630,
@@ -8,6 +8,15 @@
   "locale": "es_LA",
   "theme_color": "#007373",
   "app_url": "https://dash.appnodo.com",
+  "feature_list": [
+    "API REST para enviar mensajes y documentos de WhatsApp",
+    "Chat multiagente con bandeja compartida",
+    "Asignación de conversaciones a agentes",
+    "Contactos, listas y respuestas rápidas",
+    "Varios números y varias empresas en un panel",
+    "Recordatorios y notificaciones automáticas",
+    "Seguimiento, métricas y reportes"
+  ],
   "publisher": {
     "id": "https://appnodo.com#organization",
     "name": "AppNodo",

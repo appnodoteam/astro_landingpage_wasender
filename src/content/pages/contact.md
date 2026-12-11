@@ -12,8 +12,8 @@ content_blocks:
   - _bookshop_name: contact/hero
     title: Hablemos de tu integración con WhatsApp
     description: >-
-      Cuéntanos qué sistema quieres conectar o cuántas personas atenderán. Te
-      respondemos normalmente en menos de 24 horas.
+      Cuéntanos qué sistema quieres conectar o cuántas personas atenderán, y te
+      ayudamos a empezar.
   - _bookshop_name: contact/form
     address:
       heading: Dónde estamos
@@ -32,7 +32,7 @@ content_blocks:
       image: /images/contact/directbox-send.svg
     form:
       heading: Cuéntanos qué necesitas
-      intro: Al enviar se abre WhatsApp con tu mensaje listo.
+      intro: Se abre WhatsApp con tu mensaje listo; revísalo y envíalo.
       fields:
         - name: nombre
           heading: Nombre

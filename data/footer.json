@@ -1,7 +1,8 @@
 {
   "logo_url": "/",
-  "tagline": "WhaCloud es un producto de AppNodo: API de WhatsApp Cloud y chat multiagente para empresas.",
+  "tagline": "WhaCloud es un producto de AppNodo: API REST de WhatsApp y chat multiagente para empresas.",
   "copyright": "AppNodo. Todos los derechos reservados.",
+  "disclaimer": "WhatsApp y Meta son marcas de Meta Platforms, Inc. WhaCloud es un producto independiente de AppNodo que usa la API de WhatsApp Business.",
   "social": [
     {
       "link": "https://www.facebook.com/appnod0",

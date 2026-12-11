@@ -4,6 +4,7 @@ import Footer from "@components/layouts/footer";
 import Navigation from "@components/layouts/navigation";
 import Icon from "@components/icon";
 import site from "@data/site.json";
+import footer from "@data/footer.json";
 import { getEntryBySlug } from "astro:content";
 
 export interface SEOProps {
@@ -62,6 +63,7 @@ const offers = unitPrice > 0
         price: unitPrice.toFixed(2),
         priceCurrency: calc.currency_code || "USD",
         unitText: `${calc.unit_label || "número"} de WhatsApp al mes`,
+        billingDuration: "P1M",
       },
       url: new URL("/pricing/", siteUrl).toString(),
       availability: "https://schema.org/InStock",
@@ -80,6 +82,7 @@ const graph: Record<string, any>[] = [
     logo: publisher.logo,
     email: publisher.email,
     telephone: publisher.telephone,
+    sameAs: footer.social.map((s: { link: string }) => s.link),
     address: {
       "@type": "PostalAddress",
       addressLocality: publisher.address_locality,
@@ -129,7 +132,8 @@ if (showApp) graph.push(
     description: site.description,
     url: siteUrl.toString(),
     applicationCategory: "BusinessApplication",
-    applicationSubCategory: "WhatsApp Business API",
+    applicationSubCategory: "Mensajería y atención al cliente por WhatsApp",
+    featureList: site.feature_list,
     operatingSystem: "Web",
     inLanguage: "es",
     image: new URL(site.image, siteUrl).toString(),
@@ -200,6 +204,26 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     <meta name="twitter:image:alt" content={imageAlt} />
 
     <script type="application/ld+json" set:html={jsonLd} />
+    {
+      import.meta.env.PROD && (
+        <script is:inline>
+          var _paq = (window._paq = window._paq || []);
+          _paq.push(["trackPageView"]);
+          _paq.push(["enableLinkTracking"]);
+          (function () {
+            var u = "//analytics.iimm.biz/";
+            _paq.push(["setTrackerUrl", u + "matomo.php"]);
+            _paq.push(["setSiteId", "20"]);
+            var d = document,
+              g = d.createElement("script"),
+              s = d.getElementsByTagName("script")[0];
+            g.async = true;
+            g.src = u + "matomo.js";
+            s.parentNode.insertBefore(g, s);
+          })();
+        </script>
+      )
+    }
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
@@ -235,6 +259,35 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
           });
         }
       })();
+      // Conversiones para Matomo: clics a WhatsApp y al panel.
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (!a || !window._paq) return;
+        var h = a.getAttribute("href");
+        var where = a.classList.contains("wa-float") ? "Botón flotante" : location.pathname;
+        if (h.indexOf("wa.me/") !== -1) window._paq.push(["trackEvent", "Contacto", "WhatsApp", where]);
+        else if (h.indexOf("dash.appnodo.com") !== -1) window._paq.push(["trackEvent", "Registro", "Ir al panel", where]);
+      });
+      // Textos solo para un país (data-geo="GT"): Cloudflare da el país en
+      // /cdn-cgi/trace. Para probar en local: ?pais=GT.
+      (function () {
+        var els = document.querySelectorAll("[data-geo]");
+        if (!els.length) return;
+        var show = function (cc) {
+          els.forEach(function (el) {
+            if (el.getAttribute("data-geo").split(",").indexOf(cc) !== -1) el.hidden = false;
+          });
+        };
+        var q = new URLSearchParams(location.search).get("pais");
+        if (q) return show(q.toUpperCase());
+        fetch("/cdn-cgi/trace")
+          .then(function (r) { return r.ok ? r.text() : ""; })
+          .then(function (t) {
+            var m = /^loc=([A-Z]{2})$/m.exec(t);
+            if (m) show(m[1]);
+          })
+          .catch(function () {});
+      })();
       // Calculadora de precios (src/components/pricing/calculator).
       document.querySelectorAll("[data-calc]").forEach(function (calc) {
         var d = calc.dataset;
@@ -251,7 +304,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
           range.value = n;
           range.style.setProperty("--fill", ((n - min) / (max + 1 - min)) * 100 + "%");
           range.setAttribute("aria-valuetext", over ? "Más de " + max + " " + d.plural : n + " " + unit);
-          q("[data-calc-count]").textContent = over ? max + "+" : n;
+          q("[data-calc-count]").textContent = over ? max + 1 + "+" : n;
           q("[data-calc-unit]").textContent = over ? d.plural : unit;
           q("[data-calc-total]").textContent = money(n * price);
           q("[data-calc-breakdown]").textContent = n + " × " + q("[data-calc-breakdown]").textContent.split("×")[1].trim();
@@ -282,6 +335,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
             form.dataset.whatsapp +
             "?text=" +
             encodeURIComponent("Hola, escribo desde whacloud.com.\n" + lines.join("\n"));
+          if (window._paq) window._paq.push(["trackEvent", "Contacto", "Formulario", location.pathname]);
           window.open(url, "_blank", "noopener");
         });
       });
