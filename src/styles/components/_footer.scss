@@ -66,15 +66,15 @@
           }
           a {
             transition: all 0.3s ease-in-out;
-            i {
+            i, .icon {
               font-size: 30px;
               color: white;
               transition: all 0.3s ease-in-out;
               transform: translateY(0px);
             }
             &:hover {
-              i {
-                color: #e63b2b;
+              i, .icon {
+                color: $color-anchor;
                 transform: translateY(-10px);
               }
             }
@@ -98,7 +98,7 @@
     @include media-breakpoint-down-sm {
       margin-bottom: $base-margin * 3.3;
     }
-    h3 {
+    h2, h3 {
       margin-bottom: $base-margin * 1.6;
       color: $color-secondary-dark;
       font-family: $font-primary;
@@ -122,4 +122,10 @@
       }
     }
   }
+}
+
+// Correos y enlaces largos (soporte@appnodo.com) no deben ensanchar la página
+// en el celular: eso desplaza los elementos fijos, como el botón de WhatsApp.
+.footer a {
+  overflow-wrap: anywhere;
 }

@@ -13,9 +13,12 @@ Object.entries(componentImports).forEach(([path, obj]) => {
 
 export default function Page({ contentBlocks }) {
   return (
-    <main>
+    <main id="contenido">
       {contentBlocks.map((block, i) => {
         const Component = components[block._bookshop_name];
+        if (!Component) {
+          throw new Error(`Bloque desconocido: ${block._bookshop_name}`);
+        }
         return <Component {...block} key={i} />;
       })}
     </main>

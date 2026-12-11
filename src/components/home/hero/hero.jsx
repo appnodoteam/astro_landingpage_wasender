@@ -7,32 +7,43 @@ export default function HomeHero(block) {
       <div className="hero-two-shape"></div>
       <div className="container-fluid">
         <div className="row align-items-center">
-          <div className="col-lg-6">
+          <div className="col-lg-6 col-xl-5">
             <div className="hero-two-content">
+              {block.eyebrow && <p className="eyebrow">{block.eyebrow}</p>}
               <h1 className="mb-4">{block.title}</h1>
-              <h2 className="mb-4">{block.subtitle}</h2>
               <div
                 className="mb-7 w-xxl-80"
                 dangerouslySetInnerHTML={{
-                  __html: md.render(block.description),
+                  __html: md.render(block.description || ""),
                 }}
               />
-              <div className="">
+              <div className="btn-group-cta">
                 {block.button && (
+                  <a href={block.button.link} className="btn btn-primary btn-lg">
+                    {block.button.text}
+                  </a>
+                )}
+                {block.secondary_button && (
                   <a
-                    href={block.button.link}
-                    className="btn btn-primary btn-lg"
+                    href={block.secondary_button.link}
+                    className="btn btn-outline-cta btn-lg"
                   >
-                    {" "}
-                    {block.button.text}{" "}
+                    {block.secondary_button.text}
                   </a>
                 )}
               </div>
             </div>
           </div>
-          <div className="col-lg-6">
+          <div className="col-lg-6 col-xl-7">
             <div className="hero-two-banner">
-              <img src={block.image} alt={block.image_alt} height={720}/>
+              <img
+                src={block.image}
+                alt={block.image_alt}
+                width={block.image_width || 960}
+                height={block.image_height || 960}
+                fetchpriority="high"
+                decoding="async"
+              />
               <div className="hero-two-banner-shape"></div>
             </div>
           </div>

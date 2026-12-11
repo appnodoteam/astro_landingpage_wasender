@@ -1,5 +1,4 @@
 {
-  "logo": "/images/whacloud-h50.png",
   "items": [
     {
       "link": "/",
@@ -7,15 +6,15 @@
     },
     {
       "link": "/features/",
-      "text": "Características"
+      "text": "Funciones"
     },
     {
       "link": "/pricing/",
-      "text": "Precio"
+      "text": "Precios"
     },
     {
       "link": "/about/",
-      "text": "Acerca de"
+      "text": "Nosotros"
     },
     {
       "link": "/contact/",
@@ -24,6 +23,6 @@
   ],
   "btn": {
     "link": "https://dash.appnodo.com",
-    "text": "Ir al Panel"
+    "text": "Entrar"
   }
 }

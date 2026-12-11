@@ -1,0 +1,11 @@
+# Cloudflare Pages / Netlify: páginas de la plantilla que se eliminaron.
+/login        https://dash.appnodo.com                       301
+/login/       https://dash.appnodo.com                       301
+/signup       https://dash.appnodo.com                       301
+/signup/      https://dash.appnodo.com                       301
+/privacy      https://appnodo.com/es/legal/privacidad/       301
+/privacy/     https://appnodo.com/es/legal/privacidad/       301
+/feed.xml     /                                              301
+/blog         /                                              301
+/blog/*       /                                              301
+/tags/*       /                                              301

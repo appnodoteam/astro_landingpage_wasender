@@ -37,6 +37,8 @@
 
       img {
         max-width: 100%;
+        height: auto;
+        border-radius: 18px;
 
         @include media-breakpoint-down-lg {
           width: 100%;
@@ -222,6 +224,7 @@
       img {
         z-index: 1;
         max-width: 100%;
+        height: auto;
       }
 
       .shape {

@@ -9,9 +9,8 @@ spec:
 
 # Defines the structure of this component, as well as the default values
 blueprint:
-  title: Choose a plan that works best for you.
-  description: We believe that a good email marketing strategy is the key to growth. So we’re helping you grow your business with tools and resources that make email marketing easy.
-
+  title: Precios de WhaCloud
+  description: Elige el plan según lo que necesitas.
 # Overrides any fields in the blueprint when viewing this component in the component browser
 preview:
 
