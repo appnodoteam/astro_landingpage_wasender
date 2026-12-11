@@ -78,10 +78,16 @@ content_blocks:
           API. Te acompañamos en la conexión y en la configuración de tus agentes.
       - title: ¿En qué moneda se paga?
         description: >-
-          En dólares estadounidenses (USD) o su equivalente en tu moneda local.
+          En dólares estadounidenses (USD). El cargo se hace en dólares aunque tu
+          tarjeta o cuenta sea de otra moneda.
+      - title: ¿Puedo contratar desde fuera de Guatemala?
+        description: >-
+          Sí. Como el cobro es en dólares, puedes pagar con tarjeta o PayPal desde la
+          mayoría de países.
       - title: ¿Qué métodos de pago aceptan?
         description: >-
-          Tarjeta de crédito o débito Visa y Mastercard, y PayPal.<span data-geo="GT"
+          Tarjeta de crédito o débito Visa y Mastercard (procesada por Recurrente) y
+          PayPal.<span data-geo="GT"
           hidden> En Guatemala también aceptamos transferencia bancaria.</span>
       - title: ¿Puedo agregar o quitar números?
         description: >-
@@ -91,10 +97,6 @@ content_blocks:
         description: >-
           Escríbele al equipo de AppNodo y te preparamos una propuesta según tu
           volumen; puedes hacerlo desde la página de [contacto](/contact/).
-      - title: ¿Hay garantía de devolución?
-        description: Sí, ofrecemos una garantía de devolución del dinero de 7 días.
-      - title: ¿Tienen descuento para organizaciones sin fines de lucro?
-        description: Sí, escríbenos para conocer las condiciones.
       - title: ¿Emiten factura y cotizaciones?
         description: >-
           Sí. También podemos preparar una cotización o una demostración para tu
