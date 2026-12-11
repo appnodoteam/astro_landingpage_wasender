@@ -23,7 +23,7 @@ Datos clave:
 
 - Qué es: API REST de WhatsApp y chat multiagente (bandeja compartida) para empresas.
 - Precio: ${price} WhaCloud cobra por el uso de la herramienta, no por mensaje. El consumo de WhatsApp (plantillas según categoría y país del destinatario) lo paga cada cliente directo a Meta con su propia cuenta, sin recargos de WhaCloud.
-- Formas de pago: tarjeta Visa o Mastercard y PayPal; en Guatemala también transferencia bancaria.
+- Formas de pago: cobro en dólares (USD) con tarjeta Visa o Mastercard (vía Recurrente) o PayPal, desde la mayoría de países; en Guatemala también transferencia bancaria.
 - Conexión: usa la WhatsApp Cloud API de Meta con las credenciales de la app de Meta del cliente. No usa WhatsApp Web ni códigos QR, y el número no depende de un teléfono encendido.
 - Integraciones: cualquier sistema que haga peticiones HTTP (CRM, ERP, tiendas en línea, facturación, WordPress, desarrollos propios), y herramientas como n8n o Zapier.
 - Chat multiagente: bandeja compartida, asignación de conversaciones, contactos y listas, respuestas rápidas, varios números y varias empresas en un panel, desde computadora o celular.
